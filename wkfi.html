@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History & Mission | Wushu KungFu Federation of India</title>
+    
+    <!-- Editorial Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #c62828; /* Deep Indian Red */
+            --text-dark: #1a1a1a;
+            --text-body: #333333;
+            --text-muted: #666666;
+            --bg-page: #f4f4f4;
+            --bg-paper: #ffffff;
+            --border-color: #e0e0e0;
+            
+            --font-serif: 'Merriweather', serif;
+            --font-sans: 'Open Sans', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-body);
+            line-height: 1.6;
+        }
+
+        /* --- Minimal Header --- */
+        header {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--primary); }
+
+        .top-nav { display: flex; gap: 20px; list-style: none; }
+        .top-nav a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        .top-nav a:hover { color: white; }
+
+        /* --- Article Banner --- */
+        .article-banner {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .banner-text h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .banner-text p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #eee;
+        }
+
+        /* --- Main Layout --- */
+        .layout-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* --- Editorial Article Styling --- */
+        article {
+            background: var(--bg-paper);
+            padding: 50px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+        }
+
+        /* Drop cap for first paragraph */
+        article > p:first-of-type::first-letter {
+            float: left;
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            line-height: 0.8;
+            padding-right: 10px;
+            padding-top: 5px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        article p {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #2c2c2c;
+            text-align: justify;
+        }
+
+        article h2 {
+            font-family: var(--font-sans);
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin: 45px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .author-signoff {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .author-signoff img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-meta h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 3px;
+        }
+
+        .author-meta p {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+            text-align: left;
+        }
+
+        /* --- Sidebar --- */
+        aside {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .widget {
+            background: var(--bg-paper);
+            padding: 30px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .widget h3 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-left: 4px solid var(--primary);
+            padding-left: 15px;
+        }
+
+        .widget p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 15px; }
+
+        .quick-links { list-style: none; }
+        .quick-links li { margin-bottom: 10px; border-bottom: 1px dashed #eee; padding-bottom: 10px; }
+        .quick-links a { text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+        .quick-links a:hover { text-decoration: underline; }
+
+        .photo-list { list-style: none; }
+        .photo-list li {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        .photo-list i { color: var(--primary); margin-top: 3px; }
+
+        .highlight-box {
+            background: var(--text-dark);
+            color: white;
+        }
+        .highlight-box h3 { color: white; border-color: #fff; }
+        .highlight-box p { color: #ccc; font-size: 0.9rem; }
+
+        /* --- Footer --- */
+        footer {
+            background: #e9e9e9;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #ccc;
+            margin-top: 50px;
+        }
+
+        .footer-content { max-width: 800px; margin: 0 auto; }
+        .footer-content p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+        
+        /* --- Responsive --- */
+        @media (max-width: 992px) {
+            .layout-container { grid-template-columns: 1fr; }
+            .top-nav { display: none; } /* Hide complex nav on small screens for reading focus */
+        }
+        @media (max-width: 600px) {
+            article { padding: 30px 20px; }
+            article p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Minimal Header -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">
+                <i class="fas fa-dragon"></i> Wushu India
+            </a>
+            <ul class="top-nav">
+                <li><a href="#">About</a></li>
+                <li><a href="#">News</a></li>
+                <li><a href="#">Duan Wei</a></li>
+                <li><a href="#">Hall of Fame</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Article Banner -->
+    <div class="article-banner">
+        <div class="banner-text">
+            <h1>Creating a New Tradition in India</h1>
+            <p>The Official History of Wushu KungFu Federation</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="layout-container">
+        
+        <!-- Long-Form Article -->
+        <article>
+            <p>The Wushu KungFu Federation of India is a non-profit organization registered under societies registration act XXI of 1860, Mumbai Public Trust Act XXIX of 1950 and Under Section 12 AA of the Income Tax Act, 1961, Trade Mark Registry Act 1999 Section 23 (2), Rule 56 (1), dedicated to promote traditional kungfu and contemporary wushu, developing the ancient fighting arts, providing greater teaching and learning opportunities for masters and students. It coordinates its efforts with other International organizations, particularly those in Asia to develop the ancient fighting arts and its competitions on an International Level.</p>
+
+            <p>The Wushu KungFu Federation of India (WKFI) is the official Indian representative to the Shaolin Temple, China and the only national governing body recognized by the World Traditional Kung-Fu Federation, World KungFu League and Martial Arts Authority of India. The WKFI is the first and only organization in India to successfully develop regional and national activities, and its formation has tremendously improved the way Wushu-Kungfu events are managed and conducted in the nation. Internationally, the WKFI has represented India in many functions and events.</p>
+
+            <p>Its origins date back to Ahmedabad, 1992, where a group of prominent leaders of the Chinese martial arts community gathered to explore the idea of a national organization to encourage the development of the Chinese martial arts in India. The idea was to organize a formerly unorganized sport, and this presented a challenge. Domestically, WKFI is comprised of five regions (EWNSC). These five regions converge once a year at the National Wu-Shu Kung-Fu Festival. In addition to two days of the national festival, this event features three days of special seminars taught by prominent masters from all over the nation.</p>
+
+            <h2>Organizing the Combat Sport</h2>
+
+            <p>The mission of the WKFI is to organize a previously un-organized action arts and extend its joy and benefits to the Indian people. Today, the WKFI has a successfully developed regional and national structure, which has organized an extensive range of activities throughout the nation. The main purpose of WKFI is to improve the knowledge of the Chinese Martial Arts in the academic angle and to make unity among the Martial Arts Instructors and Associations. WKFI has fostered a unique and wide-ranging network of qualified teachers, participants and volunteers hosting events all across the country.</p>
+
+            <p>Another recently encultated programme is the annual KungFu Culture Tour to China which includes visits to Beijing City, The Shaolin Temple and many other historic sites. In 2006, WKFI lightened India for the first time in the history of Songshan Shaolin Temple by leading its national team to the Kungfu Culture tour to China. Since then WKFI has been able to successfully stand upon its initiated programme by providing greater learning opportunities for masters and students.</p>
+
+            <p>We welcome you to be a part of this progressive national network and join us in our efforts to promote and develop this ancient chinese art, both nationally and world wide.</p>
+
+            <h2>The Federation's Achievements</h2>
+
+            <p>From its inception, the WKFI has been dedicated to encouraging the growth, development and promotion of a traditional and contemporary wushu-kungfu in India. By coordination wushu-kungfu competitions and activities, and acting as a governing body for the sport in this country, the Federation seeks not only to make national progress in organizing wushu-kungfu but also to represent India and develop the sport on an international level. The Formation of WKFI has made tremendous improvements in how Wushu KungFu events and activities are managed and conducted in the nation. The Federation continues to grow and make significant progress every year.</p>
+
+            <p>Two years after its formation, the Wushu KungFu Federation of India organized The 2001 National Wushu Kungfu Festival which stands as a testament to the dedication of that goal. With nearly 800 athletes and officials from around all the parts of the country, this was the first time the Festival was held in India, and it was the largest ever. The WKFI was proud to offer hospitality and friendship to the many athletes from around the country. The desirable athletes were felicitated with their respective awards. WKFI is the only organization in India which hosts the National Festival every year.</p>
+
+            <p>The WKFI has brought its National Team to Russia, Nepal, China, Hong Kong and Singapore. In 2007, International Wushu Federation hosted its 3rd World Traditional Wushu Championship in Shiyan, China. It was the world’s biggest traditional Wushu competition in which WKFI team successfully participated and got its name embedded in the history of India by achieving the memorial award.</p>
+
+            <!-- Sign Off -->
+            <div class="author-signoff">
+                <div class="author-meta">
+                    <h4>Ashokkumar H. Munshi</h4>
+                    <p>WKFI Chief Editor</p>
+                    <p><i>Dated: 15th December 2013</i></p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Informational Sidebar -->
+        <aside>
+            <div class="widget highlight-box">
+                <h3>What is WKFI?</h3>
+                <p>The Wushu KungFu Federation of India is a non-profit organization dedicated to promote traditional kungfu and contemporary wushu, developing the ancient fighting arts across India.</p>
+                <p style="margin-top: 15px;"><strong>Since 1999</strong></p>
+            </div>
+
+            <div class="widget">
+                <h3>Photo Journal Index</h3>
+                <p>Archived moments in our federation's history:</p>
+                <ul class="photo-list">
+                    <li><i class="fas fa-camera"></i> DOCTOR BASUMATARY - Won Silver Medal in Sanda</li>
+                    <li><i class="fas fa-camera"></i> Group Taolu Demonstration</li>
+                    <li><i class="fas fa-camera"></i> Team India Group Performance</li>
+                    <li><i class="fas fa-camera"></i> 2006 Shaolin Temple Tour</li>
+                    <li><i class="fas fa-camera"></i> Sanda Match Victory Pose</li>
+                </ul>
+                <a href="#" style="font-size: 0.85rem; color: var(--primary); text-decoration: none; display: inline-block; margin-top: 10px;">View Full Gallery &rarr;</a>
+            </div>
+
+            <div class="widget">
+                <h3>Wushu KungFu TV Live</h3>
+                <p>Subscribe to our official multimedia channels for live events, press news, and videos.</p>
+                <a href="#" style="display: block; background: #FF0000; color: white; text-align: center; padding: 10px; border-radius: 4px; text-decoration: none; font-weight: bold; margin-top: 10px;"><i class="fab fa-youtube"></i> Subscribe on YouTube</a>
+            </div>
+
+            <div class="widget">
+                <h3>Federation Details</h3>
+                <ul class="quick-links">
+                    <li><a href="#">Membership Registration</a></li>
+                    <li><a href="#">Instructors Directory</a></li>
+                    <li><a href="#">Who is Who?</a></li>
+                    <li><a href="#">Diplomacy & Invitations</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3>Contact Us</h3>
+                <p><strong>Head Office</strong><br>
+                G-16, Kalpnanagar Society,<br>
+                Chandkheda, Ahmedabad - 382424,<br>
+                Gujarat, India</p>
+                <p>Email: wushuindia@gmail.com</p>
+                <p>Tel: +91 - 98257 30080</p>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Simple Footer -->
+    <footer>
+        <div class="footer-content">
+            <p><strong>Wushu KungFu Federation of India</strong></p>
+            <p>Recognized by MAAI | Martial Arts Authority of India</p>
+            <p>&copy; Copyright 2026. All Rights Reserved. | Wushuindia.com</p>
+            <div style="margin-top: 15px; font-size: 1.2rem;">
+                <a href="#" style="color: #666; margin: 0 10px;"><i class="fab fa-myspace"></i></a>
+                <a href="#" style="color: #666; margin: 0 10px;"><i class="fab fa-blogger"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
